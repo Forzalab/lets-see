@@ -320,17 +320,24 @@ public class GameClient {
             String playerId = j.optString("id");
             int r = 255, g = 255, b = 255;
                                          //   System.err.println("cli 323 " + j.optString("type","THE FACKDJJRJEJRBRJRNDHD THE  FREAKY FREAK") + " time: " + System.currentTimeMillis());
-            if ("player".equals(type) && playerColor.containsKey(playerId)) {
+
+
+                if ("player".equals(type)) throw new Exception("containsKey rrturns " + playerColor.containsKey(playerId) + " here  " + playerId + " -> "+ playerColor.get(playerId));            
+            if ("player".equals(type) && !playerColor.containsKey(playerId)) {
+
                 if (playerID.equals(Utility.optString(j, "id"))) {
                     playerColor.put(playerId, new TextColor.RGB(255, 255, 255));
                     // also hitch a quick ride to Gacha-town
                     author_jo = new JSONObject(j, JSONObject.getNames(j));
                    // System.err.println("cli 327 " + author_jo.optInt("currency",-69) + " time: " + System.currentTimeMillis());
                     playerName = j.optString("name");
-                } else {
-                TextColor color = ChatClient.getColor(playerId);
+                }
+            } else if ("player".equals(type)) {
+                
+                if (2>1) throw new Exception("containsKey non author runs first " + playerId + " -> "+ playerColor.get(playerId));
+                                TextColor color = ChatClient.getColor(playerId);
                 playerColor.put(playerId, color);
-            }}
+            }
 
 //            System.err.println(playerColor.keySet());
 

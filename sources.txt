@@ -15,6 +15,7 @@ src/shared/Shield.java
 src/shared/GameState.java
 src/shared/FullHeal.java
 src/shared/ExtraMag.java
+src/shared/CoinPouch.java
 src/shared/AreaBomb.java
 src/shared/Utility.java
 src/shared/CoinMagnet.java

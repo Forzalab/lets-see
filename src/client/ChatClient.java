@@ -153,7 +153,12 @@ public class ChatClient {
             if (upToColon == -1) continue;
 
             // Colored text
-            
+            if (2>1) try { throw new Exception("colored text runs first"); } catch (Exception e) { // Source - https://stackoverflow.com/a/69494970
+// Posted by Neeraj Gahlawat
+// Retrieved 2026-05-20, License - CC BY-SA 4.0
+
+e.printStackTrace();
+ }
             TextColor color = getColor(senderID), bkgColor = getLERP(new TextColor.RGB(15,23,45), getDimmed(color, 0.2f), 0.5f);
                 
             if (GameClient.playerID.equals(senderID)) {
