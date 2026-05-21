@@ -80,8 +80,9 @@ public class ChatClient {
 
     }*/
     static TextColor getColor(String playerID) {
+        TextColor color = new TextColor.RGB(255,255,255);
         int r = 255, g = 255, b = 255;
-        if (!GameClient.playerColor.containsKey(playerID)) {
+        if (!GameClient.playerColor.containsKey(playerID) && !GameClient.playerID.equals(playerID)) {
             int hash = Math.abs(playerID.hashCode());
             
             int min = 120;
@@ -92,9 +93,12 @@ public class ChatClient {
             g = ((hash >> 8) % range) + min;
             b = ((hash >> 16) % range) + min;
 
-            TextColor color = new TextColor.RGB(r,g,b);
-            GameClient.playerColor.put(playerID, color);
+//try {           if (2>1) throw new Exception("containsKey rrturns " + GameClient.playerColor.containsKey(playerID) + " here  -> "+ GameClient.playerColor.get(playerID) + ", who when: " + GameClient.who + " " + GameClient.when); } catch (Exception e) {GameClient.closeClient(); e.printStackTrace(); System.exit(0);}
+
+            color = new TextColor.RGB(r,g,b);
         }
+        if (!GameClient.playerColor.containsKey(playerID))
+            GameClient.playerColor.put(playerID, color);        
         return GameClient.playerColor.get(playerID);
     }
     static TextColor getLERP(TextColor tc0, TextColor tc1, float slider) {
@@ -123,7 +127,7 @@ public class ChatClient {
             msgBlockMapSender.put(sub, senderID);
             boolean stillHaveString = (s.length() > Protocol.MAX_CHAR_PER_LINE);
             s = stillHaveString ? s.substring(Protocol.MAX_CHAR_PER_LINE) : "";
-        }
+            }
     }
     static int displayLine(String string, int offset, String senderID, boolean toEmphasize, String mType) {
         if (string.isEmpty()) return offset;
@@ -153,12 +157,12 @@ public class ChatClient {
             if (upToColon == -1) continue;
 
             // Colored text
-            if (2>1) try { throw new Exception("colored text runs first"); } catch (Exception e) { // Source - https://stackoverflow.com/a/69494970
+  /*          if (2>1) try { throw new Exception("colored text runs first"); } catch (Exception e) { // Source - https://stackoverflow.com/a/69494970
 // Posted by Neeraj Gahlawat
 // Retrieved 2026-05-20, License - CC BY-SA 4.0
 
 e.printStackTrace();
- }
+ }*/
             TextColor color = getColor(senderID), bkgColor = getLERP(new TextColor.RGB(15,23,45), getDimmed(color, 0.2f), 0.5f);
                 
             if (GameClient.playerID.equals(senderID)) {

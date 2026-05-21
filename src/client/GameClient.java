@@ -29,7 +29,7 @@ public class GameClient {
     
     // player info, local copy
     public static final String playerID = UUID.randomUUID().toString().substring(0,8);
-    static HashMap<String, TextColor> playerColor = new HashMap<String, TextColor>();    
+    static volatile HashMap<String, TextColor> playerColor = new HashMap<String, TextColor>();    
     public static String playerName = "";
 
     // Render
@@ -43,6 +43,9 @@ public class GameClient {
     private static String moneyPrior = "", scorePrior = "", wavePrior = "", bulletsPrior = "";    
     private static String coinAvatar = "O";
     private static int delta = 0;
+
+// THE FUCKING CONTAINSKEY
+static volatile int who = -1, when = -1; // C, E, P, B
 
     // keyboard mode    
     private static State state = State.BLOCK;
@@ -158,7 +161,7 @@ public class GameClient {
         put(KeyStroke.fromString("g"), "PULL");        
     }};
 
-    private static void closeClient() {
+    static void closeClient() {
         try {
             screen.setCursorPosition(tp);
             screen.stopScreen();
@@ -301,6 +304,7 @@ public class GameClient {
         TextColor.RGB yel = new TextColor.RGB(255, 225, 0);
         TextColor.RGB cyn = new TextColor.RGB(0, 210, 210);
 
+        who = (who + 1) % 4;
 
       // direction RENDER can be oevrriden if sth gets in its way (0,0)
         shift = 0;
@@ -317,28 +321,33 @@ public class GameClient {
 
             // determine color for bullet B4 render
             String type = j.optString("type");
-            String playerId = j.optString("id");
+            String playerId = j.optString("id", "test");
             int r = 255, g = 255, b = 255;
                                          //   System.err.println("cli 323 " + j.optString("type","THE FACKDJJRJEJRBRJRNDHD THE  FREAKY FREAK") + " time: " + System.currentTimeMillis());
 
-
-                if ("player".equals(type)) throw new Exception("containsKey rrturns " + playerColor.containsKey(playerId) + " here  " + playerId + " -> "+ playerColor.get(playerId));            
+//                if (who < 2) throw new Exception("containsKey rrturns " + playerColor.containsKey(playerId) + " here  " + playerID + " " + playerId + " -> "+ playerColor.get(playerId) + ". who: " + who + ", when: " + when);                                    
             if ("player".equals(type) && !playerColor.containsKey(playerId)) {
 
                 if (playerID.equals(Utility.optString(j, "id"))) {
+
+//                if ("player".equals(type)) throw new Exception("i am me, containsKey rrturns " + playerColor.containsKey(playerId) + " here  " + playerID + " " + playerId + " -> "+ playerColor.get(playerId) + ". who: " + who + ", when: " + when);                                        
+
                     playerColor.put(playerId, new TextColor.RGB(255, 255, 255));
                     // also hitch a quick ride to Gacha-town
                     author_jo = new JSONObject(j, JSONObject.getNames(j));
                    // System.err.println("cli 327 " + author_jo.optInt("currency",-69) + " time: " + System.currentTimeMillis());
                     playerName = j.optString("name");
-                }
-            } else if ("player".equals(type)) {
-                
-                if (2>1) throw new Exception("containsKey non author runs first " + playerId + " -> "+ playerColor.get(playerId));
+                } else {
+
+  //              if ("player".equals(type)) throw new Exception("i am not me, containsKey rrturns " + playerColor.containsKey(playerId) + " here  " + playerID + " " + playerId + " -> "+ playerColor.get(playerId) + ". who: " + who + ", when: " + when);                        
                                 TextColor color = ChatClient.getColor(playerId);
                 playerColor.put(playerId, color);
-            }
+                }
+            } else if ("player".equals(type)) {
+//                if ("player".equals(type)) throw new Exception("i am found, containsKey rrturns " + playerColor.containsKey(playerId) + " here  " + playerID + " " + playerId + " -> "+ playerColor.get(playerId) + ". who: " + who + ", when: " + when);                                    
+            }    
 
+                
 //            System.err.println(playerColor.keySet());
 
            // render coins
@@ -389,6 +398,7 @@ public class GameClient {
                 }
                 tg.setForegroundColor(wht);
                 tg.setBackgroundColor(bkg);
+            
                 continue;
             }
            
@@ -914,8 +924,8 @@ TextColor.RGB(80,90,125));
 
                     JSONArray jap = new JSONArray(to_render.getJSONArray("players"));
                     JSONArray jab = new JSONArray(to_render.getJSONArray("bullets"));
-                    JSONArray jae = new JSONArray(to_render.getJSONArray("enemies"));      
-                    JSONArray jac = new JSONArray(to_render.getJSONArray("coins"));         
+                    JSONArray jae = new JSONArray(to_render.getJSONArray("enemies"));                                   JSONArray jac = new JSONArray(to_render.getJSONArray("coins"));         
+                    when++;
                     if (jac != null) processPlayersArrayRender(jac, tg, "$", to_render); 
                     if (jae != null) processPlayersArrayRender(jae, tg, "x", to_render);
                     if (jap != null) processPlayersArrayRender(jap, tg, "o", to_render);
